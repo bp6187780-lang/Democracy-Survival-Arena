@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Democracy Survival Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== PARTICLES BACKGROUND ========== -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ========== REGISTRATION SCREEN ========== -->
+  <div id="registrationScreen" class="screen active">
+    <div class="reg-container">
+      <div class="logo-wrap">
+        <div class="logo-hex-ring">
+          <div class="logo-hex"></div>
+          <div class="logo-hex"></div>
+          <div class="logo-hex"></div>
+          <div class="logo-hex"></div>
+          <div class="logo-hex"></div>
+          <div class="logo-hex"></div>
+        </div>
+        <h1 class="game-title">
+          <span class="title-line1">DEMOCRACY</span>
+          <span class="title-line2">SURVIVAL ARENA</span>
+        </h1>
+        <p class="game-subtitle">A Battle for the Democratic Core</p>
+      </div>
+
+      <div class="reg-panel glass-panel">
+        <div class="player-count-section">
+          <label class="section-label">SELECT PLAYERS</label>
+          <div class="player-count-btns">
+            <button class="count-btn active" data-count="2">2</button>
+            <button class="count-btn" data-count="3">3</button>
+            <button class="count-btn" data-count="4">4</button>
+          </div>
+        </div>
+
+        <div class="player-inputs" id="playerInputs">
+          <!-- Dynamically rendered -->
+        </div>
+
+        <button class="start-btn" id="startBtn">
+          <span class="start-btn-text">LAUNCH GAME</span>
+          <div class="start-btn-glow"></div>
+        </button>
+      </div>
+
+      <div class="version-tag">v1.0 · Democracy Survival Arena</div>
+    </div>
+  </div>
+
+  <!-- ========== GAME SCREEN ========== -->
+  <div id="gameScreen" class="screen">
+
+    <!-- HUD TOP -->
+    <div class="hud-top glass-panel">
+      <div class="hud-title">DEMOCRACY SURVIVAL ARENA</div>
+      <div class="hud-controls">
+        <button class="hud-btn" id="muteBtn" title="Toggle Sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <button class="hud-btn" id="restartGameBtn" title="Restart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN GAME LAYOUT -->
+    <div class="game-layout">
+
+      <!-- LEFT PANEL: PLAYERS -->
+      <div class="side-panel left-panel glass-panel" id="leftPanel">
+        <div class="panel-title">PLAYERS</div>
+        <div id="playerScores"></div>
+      </div>
+
+      <!-- CENTER: CANVAS BOARD -->
+      <div class="board-wrap">
+        <canvas id="gameCanvas"></canvas>
+        <div id="turnBanner" class="turn-banner"></div>
+      </div>
+
+      <!-- RIGHT PANEL: DICE + LOG -->
+      <div class="side-panel right-panel glass-panel">
+        <div class="panel-title">DICE ROLL</div>
+        <div class="dice-area">
+          <div class="dice-container" id="diceContainer">
+            <div class="dice" id="dice">
+              <div class="face front"><span>1</span></div>
+              <div class="face back"><span>6</span></div>
+              <div class="face right"><span>2</span></div>
+              <div class="face left"><span>5</span></div>
+              <div class="face top"><span>3</span></div>
+              <div class="face bottom"><span>4</span></div>
+            </div>
+          </div>
+          <div class="dice-result" id="diceResult">—</div>
+          <button class="roll-btn" id="rollBtn">
+            <span>ROLL DICE</span>
+            <div class="roll-btn-shine"></div>
+          </button>
+        </div>
+
+        <div class="panel-title" style="margin-top:20px;">GAME LOG</div>
+        <div class="game-log" id="gameLog"></div>
+
+        <div class="panel-title" style="margin-top:12px;">LEGEND</div>
+        <div class="legend-list">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#2a4a6a;border:1px solid #4488aa;"></div>
+            <span>Normal — +1 pt</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#4466ff;box-shadow:0 0 6px #4466ff;"></div>
+            <span>Safe Zone — protected</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#ffd700;box-shadow:0 0 8px #ffd700;"></div>
+            <span>Democracy Core — WIN!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== WIN SCREEN ========== -->
+  <div id="winScreen" class="screen">
+    <canvas id="winCanvas"></canvas>
+    <div class="win-content">
+      <div class="win-hex-ring">
+        <div class="win-hex"></div>
+        <div class="win-hex"></div>
+        <div class="win-hex"></div>
+        <div class="win-hex"></div>
+        <div class="win-hex"></div>
+        <div class="win-hex"></div>
+      </div>
+      <div class="win-crown">👑</div>
+      <h2 class="win-title">DEMOCRACY SECURED!</h2>
+      <p class="win-player" id="winPlayerName">Player 1</p>
+      <p class="win-subtitle">has reached the Democracy Core</p>
+      <div class="win-score" id="winScore">Score: 0 pts</div>
+      <button class="start-btn" id="playAgainBtn">
+        <span class="start-btn-text">PLAY AGAIN</span>
+        <div class="start-btn-glow"></div>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
